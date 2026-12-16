@@ -17,16 +17,17 @@ import type {
 
 export namespace GovernorPolicy {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'domainRef'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'permittedAction'
+    | 'ontologyVerificationState'
     | 'policyName'
-    | 'priority'
-    | 'triggerOutcome'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,9 +39,21 @@ export namespace GovernorPolicy {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DomainRef'
+     */
+    readonly domainRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,15 +81,9 @@ export namespace GovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PermittedAction'
-     */
-    readonly permittedAction: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +93,15 @@ export namespace GovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriggerOutcome'
+     *   display name: 'StatusLabel'
      */
-    readonly triggerOutcome: $PropType['string'] | undefined;
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +144,7 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
     strictProps: GovernorPolicy.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GovernorPolicy';
-    description: 'A policy rule that maps verdict outcomes to permitted downstream actions, enforced by the governor module.';
+    description: 'Policy governing what actions are permitted against a verdict and under what conditions.';
     displayName: 'Governor Policy';
     icon: {
       type: 'blueprint';
@@ -146,10 +153,10 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       verdictRecords: $ObjectMetadata.Link<VerdictRecord, false>;
@@ -161,9 +168,21 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DomainRef'
+       */
+      domainRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +210,9 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PermittedAction'
-       */
-      permittedAction: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +222,15 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'RepositoryAnchorId'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriggerOutcome'
+       *   display name: 'StatusLabel'
        */
-      triggerOutcome: $PropertyDef<'string', 'nullable', 'single'>;
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

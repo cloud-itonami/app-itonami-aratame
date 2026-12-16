@@ -17,15 +17,18 @@ import type {
 
 export namespace CoverageIndicator {
   export type PropertyKeys =
+    | 'adapterCount'
+    | 'canonicalTargetId'
     | 'coverageRatio'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'indicatorName'
     | 'isAdequate'
-    | 'lastMeasuredAt'
+    | 'measuredAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +37,18 @@ export namespace CoverageIndicator {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AdapterCount'
+     */
+    readonly adapterCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +88,27 @@ export namespace CoverageIndicator {
     /**
      *   property status: active
      *
-     *   display name: 'IndicatorName'
-     */
-    readonly indicatorName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsAdequate'
      */
     readonly isAdequate: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMeasuredAt'
+     *   display name: 'MeasuredAt'
      */
-    readonly lastMeasuredAt: $PropType['timestamp'] | undefined;
+    readonly measuredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface CoverageIndicator extends $ObjectTypeDefinition {
     strictProps: CoverageIndicator.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CoverageIndicator';
-    description: 'A metric tracking whether a file or system area has been fully examined, ensuring no scan gap is silently treated as clean.';
+    description: 'Metric measuring the completeness and quality of evidence coverage for a given evaluation.';
     displayName: 'Coverage Indicator';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface CoverageIndicator extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       verdictRecords: $ObjectMetadata.Link<VerdictRecord, true>;
@@ -151,6 +172,18 @@ export interface CoverageIndicator extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AdapterCount'
+       */
+      adapterCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +223,27 @@ export interface CoverageIndicator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IndicatorName'
-       */
-      indicatorName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsAdequate'
        */
       isAdequate: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMeasuredAt'
+       *   display name: 'MeasuredAt'
        */
-      lastMeasuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      measuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

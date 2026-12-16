@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { VerdictRecord } from './VerdictRecord.js';
+import type { TaxonomyTerm } from './TaxonomyTerm.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +20,35 @@ import type {
 
 export namespace EvidenceRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'collectedAt'
-    | 'confidence'
     | 'createdAt'
+    | 'digest'
     | 'egressPermitted'
     | 'entityId'
-    | 'evidenceType'
     | 'executionMode'
     | 'governanceStatus'
-    | 'payloadDigest'
+    | 'isComplete'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceAdapter'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly taxonomyTerms: TaxonomyTerm.ObjectSet;
     readonly verdictRecords: VerdictRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace EvidenceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Confidence'
-     */
-    readonly confidence: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Digest'
+     */
+    readonly digest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,12 +82,6 @@ export namespace EvidenceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceType'
-     */
-    readonly evidenceType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -86,9 +94,21 @@ export namespace EvidenceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PayloadDigest'
+     *   display name: 'IsComplete'
      */
-    readonly payloadDigest: $PropType['string'] | undefined;
+    readonly isComplete: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +157,7 @@ export interface EvidenceRecord extends $ObjectTypeDefinition {
     strictProps: EvidenceRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EvidenceRecord';
-    description: 'A single piece of evidence about a file submitted for examination, such as a hash, metadata, or behavioral observation.';
+    description: 'Immutable record of evidence gathered about a file or artifact prior to verdict issuance.';
     displayName: 'Evidence Record';
     icon: {
       type: 'blueprint';
@@ -146,12 +166,15 @@ export interface EvidenceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      taxonomyTerms: $ObjectMetadata.Link<TaxonomyTerm, true>;
       verdictRecords: $ObjectMetadata.Link<VerdictRecord, true>;
     };
     pluralDisplayName: '';
@@ -161,21 +184,27 @@ export interface EvidenceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CollectedAt'
        */
       collectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Confidence'
-       */
-      confidence: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Digest'
+       */
+      digest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,12 +220,6 @@ export interface EvidenceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceType'
-       */
-      evidenceType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -209,9 +232,21 @@ export interface EvidenceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PayloadDigest'
+       *   display name: 'IsComplete'
        */
-      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

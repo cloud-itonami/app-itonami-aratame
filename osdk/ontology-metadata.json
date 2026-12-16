@@ -2,7 +2,7 @@
   "actionTypes": {
     "apply-governor-policy": {
       "apiName": "apply-governor-policy",
-      "description": "Activates or deactivates a governor policy rule and re-evaluates pending verdicts against the updated policy set.",
+      "description": "Applies a governor policy to a verdict, enforcing execution mode and egress constraints.",
       "displayName": "Apply Governor Policy",
       "operations": [
         {
@@ -11,12 +11,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "domainRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainRef",
           "required": true,
           "typeClasses": []
         },
@@ -100,22 +118,13 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "permittedAction": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PermittedAction",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "policyName": {
@@ -127,21 +136,21 @@
           "required": true,
           "typeClasses": []
         },
-        "priority": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "Priority",
-          "required": false,
-          "typeClasses": []
-        },
-        "triggerOutcome": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TriggerOutcome",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +178,7 @@
     },
     "issue-verdict": {
       "apiName": "issue-verdict",
-      "description": "Creates a new VerdictRecord from accumulated EvidenceRecords, enforcing that a scan which could not run never returns a clean verdict.",
+      "description": "Issues a governed verdict based on accumulated evidence and taxonomy classification, recording the outcome and confidence.",
       "displayName": "Issue Verdict",
       "operations": [
         {
@@ -178,6 +187,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceScore",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -203,15 +230,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "evidenceCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EvidenceCount",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -276,15 +294,6 @@
             }
           }
         },
-        "governorDecision": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernorDecision",
-          "required": true,
-          "typeClasses": []
-        },
         "isFinal": {
           "dataType": {
             "type": "boolean"
@@ -300,16 +309,25 @@
           },
           "description": "",
           "displayName": "IssuedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "targetFileHash": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetFileHash",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -345,7 +363,7 @@
     },
     "measure-coverage": {
       "apiName": "measure-coverage",
-      "description": "Updates a CoverageIndicator with the latest measurement, flagging inadequate coverage that would invalidate a verdict.",
+      "description": "Measures evidence coverage adequacy for a verdict evaluation and records the coverage ratio.",
       "displayName": "Measure Coverage",
       "operations": [
         {
@@ -354,6 +372,24 @@
         }
       ],
       "parameters": {
+        "adapterCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "AdapterCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "coverageRatio": {
           "dataType": {
             "type": "double"
@@ -452,15 +488,6 @@
             }
           }
         },
-        "indicatorName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IndicatorName",
-          "required": true,
-          "typeClasses": []
-        },
         "isAdequate": {
           "dataType": {
             "type": "boolean"
@@ -470,13 +497,31 @@
           "required": false,
           "typeClasses": []
         },
-        "lastMeasuredAt": {
+        "measuredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastMeasuredAt",
+          "displayName": "MeasuredAt",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +548,7 @@
     },
     "record-ledger-entry": {
       "apiName": "record-ledger-entry",
-      "description": "Appends an immutable entry to the governance ledger, capturing verdict issuance, policy application, or action execution.",
+      "description": "Appends an immutable entry to the governance ledger recording a state transition or decision.",
       "displayName": "Record Ledger Entry",
       "operations": [
         {
@@ -519,6 +564,15 @@
           "description": "",
           "displayName": "ActorId",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -548,12 +602,12 @@
           "required": true,
           "typeClasses": []
         },
-        "eventType": {
+        "entryType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EventType",
+          "displayName": "EntryType",
           "required": true,
           "typeClasses": []
         },
@@ -619,21 +673,39 @@
             }
           }
         },
-        "occurredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "OccurredAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "payloadHash": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PayloadHash",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "payloadDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PayloadDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RecordedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -661,7 +733,7 @@
     },
     "register-taxonomy-term": {
       "apiName": "register-taxonomy-term",
-      "description": "Adds or updates a taxonomy term used to classify verdicts by threat family or behavioral category.",
+      "description": "Registers a new term in the aratame taxonomy for evidence classification.",
       "displayName": "Register Taxonomy Term",
       "operations": [
         {
@@ -670,6 +742,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -768,21 +849,39 @@
           "required": false,
           "typeClasses": []
         },
-        "parentTermId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ParentTermId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
           "required": true,
           "typeClasses": []
         },
-        "termCode": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TermCode",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "termCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TermCategory",
           "required": true,
           "typeClasses": []
         },
@@ -820,117 +919,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-aratame under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CoverageIndicator": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -942,7 +1033,7 @@
           "apiName": "verdictRecords",
           "cardinality": "MANY",
           "displayName": "verdictRecords",
-          "linkTypeRid": "ri.CoverageIndicator.coverage-gates-verdict.VerdictRecord",
+          "linkTypeRid": "ri.CoverageIndicator.coverage-measures-verdict.VerdictRecord",
           "objectTypeApiName": "VerdictRecord",
           "status": "ACTIVE"
         }
@@ -951,7 +1042,7 @@
         "aliases": [],
         "apiName": "CoverageIndicator",
         "datasources": [],
-        "description": "A metric tracking whether a file or system area has been fully examined, ensuring no scan gap is silently treated as clean.",
+        "description": "Metric measuring the completeness and quality of evidence coverage for a given evaluation.",
         "displayName": "Coverage Indicator",
         "icon": {
           "color": "#2D72D2",
@@ -961,6 +1052,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "adapterCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AdapterCount",
+            "rid": "ri.CoverageIndicator.adapterCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoverageIndicator.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "coverageRatio": {
             "dataType": {
               "type": "double"
@@ -1033,18 +1148,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "indicatorName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IndicatorName",
-            "rid": "ri.CoverageIndicator.indicatorName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isAdequate": {
             "dataType": {
               "type": "boolean"
@@ -1057,12 +1160,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastMeasuredAt": {
+          "measuredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastMeasuredAt",
-            "rid": "ri.CoverageIndicator.lastMeasuredAt",
+            "displayName": "MeasuredAt",
+            "rid": "ri.CoverageIndicator.measuredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoverageIndicator.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoverageIndicator.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1103,7 +1230,7 @@
     "EvidenceRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1118,13 +1245,39 @@
           "linkTypeRid": "ri.EvidenceRecord.evidence-supports-verdict.VerdictRecord",
           "objectTypeApiName": "VerdictRecord",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "taxonomyTerms",
+          "cardinality": "MANY",
+          "displayName": "taxonomyTerms",
+          "linkTypeRid": "ri.EvidenceRecord.evidence-classified-by-term.TaxonomyTerm",
+          "objectTypeApiName": "TaxonomyTerm",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.aratame-verdict-plane-to-repository-anchor.EvidenceRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.aratame-verdict-plane-to-canonical-parent.EvidenceRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "EvidenceRecord",
         "datasources": [],
-        "description": "A single piece of evidence about a file submitted for examination, such as a hash, metadata, or behavioral observation.",
+        "description": "Immutable record of evidence gathered about a file or artifact prior to verdict issuance.",
         "displayName": "Evidence Record",
         "icon": {
           "color": "#2D72D2",
@@ -1134,6 +1287,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EvidenceRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "collectedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1146,24 +1311,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "confidence": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "Confidence",
-            "rid": "ri.EvidenceRecord.confidence",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.EvidenceRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "digest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Digest",
+            "rid": "ri.EvidenceRecord.digest",
             "status": {
               "type": "active"
             },
@@ -1194,18 +1359,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "evidenceType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EvidenceType",
-            "rid": "ri.EvidenceRecord.evidenceType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1230,12 +1383,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadDigest": {
+          "isComplete": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsComplete",
+            "rid": "ri.EvidenceRecord.isComplete",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PayloadDigest",
-            "rid": "ri.EvidenceRecord.payloadDigest",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EvidenceRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EvidenceRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1288,7 +1465,7 @@
     "GovernorPolicy": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1310,7 +1487,7 @@
         "aliases": [],
         "apiName": "GovernorPolicy",
         "datasources": [],
-        "description": "A policy rule that maps verdict outcomes to permitted downstream actions, enforced by the governor module.",
+        "description": "Policy governing what actions are permitted against a verdict and under what conditions.",
         "displayName": "Governor Policy",
         "icon": {
           "color": "#2D72D2",
@@ -1320,12 +1497,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernorPolicy.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.GovernorPolicy.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DomainRef",
+            "rid": "ri.GovernorPolicy.domainRef",
             "status": {
               "type": "active"
             },
@@ -1380,24 +1581,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.GovernorPolicy.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "permittedAction": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PermittedAction",
-            "rid": "ri.GovernorPolicy.permittedAction",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernorPolicy.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1416,24 +1605,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "priority": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "Priority",
-            "rid": "ri.GovernorPolicy.priority",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernorPolicy.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "triggerOutcome": {
+          "statusLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TriggerOutcome",
-            "rid": "ri.GovernorPolicy.triggerOutcome",
+            "displayName": "StatusLabel",
+            "rid": "ri.GovernorPolicy.statusLabel",
             "status": {
               "type": "active"
             },
@@ -1474,7 +1663,7 @@
     "LedgerEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1484,9 +1673,10 @@
       "linkTypes": [
         {
           "apiName": "verdictRecords",
-          "cardinality": "MANY",
+          "cardinality": "ONE",
           "displayName": "verdictRecords",
-          "linkTypeRid": "ri.LedgerEntry.ledger-records-verdict.VerdictRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VerdictRecord.verdict-recorded-in-ledger.LedgerEntry",
           "objectTypeApiName": "VerdictRecord",
           "status": "ACTIVE"
         }
@@ -1495,7 +1685,7 @@
         "aliases": [],
         "apiName": "LedgerEntry",
         "datasources": [],
-        "description": "An immutable append-only record of a governance event, providing audit trail for every verdict and action taken.",
+        "description": "Immutable append-only ledger entry recording a state transition or governance decision.",
         "displayName": "Ledger Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1511,6 +1701,18 @@
             },
             "displayName": "ActorId",
             "rid": "ri.LedgerEntry.actorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LedgerEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1553,12 +1755,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eventType": {
+          "entryType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EventType",
-            "rid": "ri.LedgerEntry.eventType",
+            "displayName": "EntryType",
+            "rid": "ri.LedgerEntry.entryType",
             "status": {
               "type": "active"
             },
@@ -1589,24 +1791,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "occurredAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "OccurredAt",
-            "rid": "ri.LedgerEntry.occurredAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LedgerEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadHash": {
+          "payloadDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PayloadHash",
-            "rid": "ri.LedgerEntry.payloadHash",
+            "displayName": "PayloadDigest",
+            "rid": "ri.LedgerEntry.payloadDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RecordedAt",
+            "rid": "ri.LedgerEntry.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LedgerEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1647,7 +1873,7 @@
     "TaxonomyTerm": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1656,11 +1882,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "verdictRecords",
-          "cardinality": "MANY",
-          "displayName": "verdictRecords",
-          "linkTypeRid": "ri.TaxonomyTerm.taxonomy-classifies-verdict.VerdictRecord",
-          "objectTypeApiName": "VerdictRecord",
+          "apiName": "evidenceRecords",
+          "cardinality": "ONE",
+          "displayName": "evidenceRecords",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EvidenceRecord.evidence-classified-by-term.TaxonomyTerm",
+          "objectTypeApiName": "EvidenceRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1668,7 +1895,7 @@
         "aliases": [],
         "apiName": "TaxonomyTerm",
         "datasources": [],
-        "description": "A classification term in the aratame taxonomy used to categorize files and verdicts by threat family or behavior class.",
+        "description": "A registered term in the aratame taxonomy used to classify evidence and verdicts.",
         "displayName": "Taxonomy Term",
         "icon": {
           "color": "#2D72D2",
@@ -1678,6 +1905,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TaxonomyTerm.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1750,24 +1989,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parentTermId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ParentTermId",
-            "rid": "ri.TaxonomyTerm.parentTermId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TaxonomyTerm.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "termCode": {
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.TaxonomyTerm.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TermCode",
-            "rid": "ri.TaxonomyTerm.termCode",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TaxonomyTerm.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "termCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TermCategory",
+            "rid": "ri.TaxonomyTerm.termCategory",
             "status": {
               "type": "active"
             },
@@ -1820,7 +2083,7 @@
     "VerdictRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1846,30 +2109,20 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "coverageIndicators",
-          "cardinality": "ONE",
-          "displayName": "coverageIndicators",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CoverageIndicator.coverage-gates-verdict.VerdictRecord",
-          "objectTypeApiName": "CoverageIndicator",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "ledgerEntries",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "ledgerEntries",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LedgerEntry.ledger-records-verdict.VerdictRecord",
+          "linkTypeRid": "ri.VerdictRecord.verdict-recorded-in-ledger.LedgerEntry",
           "objectTypeApiName": "LedgerEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "taxonomyTerms",
+          "apiName": "coverageIndicators",
           "cardinality": "ONE",
-          "displayName": "taxonomyTerms",
+          "displayName": "coverageIndicators",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TaxonomyTerm.taxonomy-classifies-verdict.VerdictRecord",
-          "objectTypeApiName": "TaxonomyTerm",
+          "linkTypeRid": "ri.CoverageIndicator.coverage-measures-verdict.VerdictRecord",
+          "objectTypeApiName": "CoverageIndicator",
           "status": "ACTIVE"
         }
       ],
@@ -1877,7 +2130,7 @@
         "aliases": [],
         "apiName": "VerdictRecord",
         "datasources": [],
-        "description": "The final determination produced by the aratame verdict engine after examining all evidence for a file.",
+        "description": "Governed verdict issued by aratame after evaluating evidence against taxonomy and policy.",
         "displayName": "Verdict Record",
         "icon": {
           "color": "#2D72D2",
@@ -1887,6 +2140,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VerdictRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidenceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ConfidenceScore",
+            "rid": "ri.VerdictRecord.confidenceScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1923,18 +2200,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "evidenceCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EvidenceCount",
-            "rid": "ri.VerdictRecord.evidenceCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1953,18 +2218,6 @@
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.VerdictRecord.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governorDecision": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernorDecision",
-            "rid": "ri.VerdictRecord.governorDecision",
             "status": {
               "type": "active"
             },
@@ -1995,12 +2248,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetFileHash": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetFileHash",
-            "rid": "ri.VerdictRecord.targetFileHash",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VerdictRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VerdictRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2049,54 +2314,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "aratameVerdictPlaneGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "aratameVerdictPlaneGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.aratame-verdict-plane-to-repository-anchor.EvidenceRecord",
+          "objectTypeApiName": "EvidenceRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "aratameVerdictPlaneDomainItems",
+          "cardinality": "MANY",
+          "displayName": "aratameVerdictPlaneDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.aratame-verdict-plane-to-canonical-parent.EvidenceRecord",
+          "objectTypeApiName": "EvidenceRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAratame",
-    "description": "Ontology for the aratame (改め) checkpoint inspection system that transforms file evidence into governed malware verdicts and controls downstream actions.",
+    "description": "Ontology for aratame (改め), a governed malware verdict plane that turns evidence about a file into a verdict and governs what actions are permitted against that verdict.",
     "displayName": "Aratame Governed Verdict Plane",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-aratame-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -6,57 +6,65 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-aratame")
   (:iri-base "https://itonami.cloud/ns/aratame-verdict-plane#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :aratame-verdict-plane/EvidenceRecord
     (:extends [:kotoba/Resource])
-    (:implements [:aratame-verdict-plane/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :aratame-verdict-plane/entityId)
-    (:required [:aratame-verdict-plane/entityId :aratame-verdict-plane/sourceAdapter :aratame-verdict-plane/evidenceType :aratame-verdict-plane/payloadDigest :aratame-verdict-plane/collectedAt :aratame-verdict-plane/confidence])
-    (:invariant "VerdictRecord.verdictOutcome == 'clean' implies all linked CoverageIndicator.isAdequate == true and VerdictRecord.governorDecision != 'scan-")
-    (:meaning "Enforces that a verdict cannot be issued as clean when coverage is inadequate or the scan failed."))
+    (:required [:aratame-verdict-plane/entityId :aratame-verdict-plane/sourceAdapter :aratame-verdict-plane/collectedAt :aratame-verdict-plane/digest :aratame-verdict-plane/isComplete])
+    (:invariant "A VerdictRecord may only be created when all linked EvidenceRecords have isComplete=true and the associated CoverageIndicator has isAdequate")
+    (:meaning "Enforces that a verdict cannot be issued unless evidence coverage is adequate and all evidence records are complete."))
 
   (class :aratame-verdict-plane/VerdictRecord
     (:extends [:kotoba/Resource])
-    (:implements [:aratame-verdict-plane/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :aratame-verdict-plane/entityId)
-    (:required [:aratame-verdict-plane/entityId :aratame-verdict-plane/targetFileHash :aratame-verdict-plane/verdictOutcome :aratame-verdict-plane/governorDecision :aratame-verdict-plane/issuedAt :aratame-verdict-plane/isFinal :aratame-verdict-plane/evidenceCount])
-    (:invariant "LedgerEntry.occurredAt is never null and no LedgerEntry is ever deleted or updated after insertion")
-    (:meaning "Guarantees that ledger entries are append-only and never modified after creation."))
+    (:required [:aratame-verdict-plane/entityId :aratame-verdict-plane/verdictOutcome :aratame-verdict-plane/issuedAt :aratame-verdict-plane/confidenceScore :aratame-verdict-plane/isFinal])
+    (:invariant "A VerdictRecord must be linked to at least one GovernorPolicy whose executionMode is set and whose validationDigest matches the policy diges")
+    (:meaning "Ensures that a verdict is governed by exactly one active GovernorPolicy at issuance time."))
 
   (class :aratame-verdict-plane/GovernorPolicy
     (:extends [:kotoba/Resource])
-    (:implements [:aratame-verdict-plane/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :aratame-verdict-plane/entityId)
-    (:required [:aratame-verdict-plane/entityId :aratame-verdict-plane/policyName :aratame-verdict-plane/triggerOutcome :aratame-verdict-plane/permittedAction :aratame-verdict-plane/isActive :aratame-verdict-plane/priority])
-    (:invariant "For any VerdictRecord, exactly one active GovernorPolicy with the minimum priority value is selected as the effective policy")
-    (:meaning "Ensures deterministic policy evaluation when multiple GovernorPolicies match a single verdict."))
-
-  (class :aratame-verdict-plane/CoverageIndicator
-    (:extends [:kotoba/Resource])
-    (:implements [:aratame-verdict-plane/DomainGovernedArtifact])
-    (:primary-key :aratame-verdict-plane/entityId)
-    (:required [:aratame-verdict-plane/entityId :aratame-verdict-plane/indicatorName :aratame-verdict-plane/coverageRatio :aratame-verdict-plane/lastMeasuredAt :aratame-verdict-plane/isAdequate])
-    (:invariant "VerdictRecord.evidenceCount >= 1 and every linked EvidenceRecord.payloadDigest is non-empty")
-    (:meaning "Requires that every verdict is backed by at least one evidence record with a valid digest."))
+    (:required [:aratame-verdict-plane/entityId :aratame-verdict-plane/policyName :aratame-verdict-plane/statusLabel :aratame-verdict-plane/domainRef])
+    (:invariant "A LedgerEntry may never be modified or deleted after recordedAt is set; only new entries may be appended.")
+    (:meaning "Guarantees that ledger entries are immutable and append-only once recorded."))
 
   (class :aratame-verdict-plane/LedgerEntry
     (:extends [:kotoba/Resource])
-    (:implements [:aratame-verdict-plane/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :aratame-verdict-plane/entityId)
-    (:required [:aratame-verdict-plane/entityId :aratame-verdict-plane/eventType :aratame-verdict-plane/actorId :aratame-verdict-plane/occurredAt :aratame-verdict-plane/payloadHash])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An immutable append-only record of a governance event, providing audit trail for every verdict and action taken."))
+    (:required [:aratame-verdict-plane/entityId :aratame-verdict-plane/entryType :aratame-verdict-plane/recordedAt :aratame-verdict-plane/actorId :aratame-verdict-plane/payloadDigest])
+    (:invariant "A TaxonomyTerm with a given termLabel and termCategory may only be registered once; re-registration of an active term is rejected.")
+    (:meaning "Prevents duplicate or conflicting taxonomy terms from being registered."))
 
   (class :aratame-verdict-plane/TaxonomyTerm
     (:extends [:kotoba/Resource])
-    (:implements [:aratame-verdict-plane/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :aratame-verdict-plane/entityId)
-    (:required [:aratame-verdict-plane/entityId :aratame-verdict-plane/termLabel :aratame-verdict-plane/termCode :aratame-verdict-plane/parentTermId :aratame-verdict-plane/isActive])
+    (:required [:aratame-verdict-plane/entityId :aratame-verdict-plane/termLabel :aratame-verdict-plane/termCategory :aratame-verdict-plane/registeredAt :aratame-verdict-plane/isActive])
+    (:invariant "A CoverageIndicator is adequate when coverageRatio >= 0.8 and adapterCount >= 2; inadequate coverage blocks verdict issuance.")
+    (:meaning "Defines the threshold at which evidence coverage is considered sufficient for verdict issuance."))
+
+  (class :aratame-verdict-plane/CoverageIndicator
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :aratame-verdict-plane/entityId)
+    (:required [:aratame-verdict-plane/entityId :aratame-verdict-plane/coverageRatio :aratame-verdict-plane/measuredAt :aratame-verdict-plane/adapterCount :aratame-verdict-plane/isAdequate])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A classification term in the aratame taxonomy used to categorize files and verdicts by threat family or behavior class."))
+    (:meaning "Metric measuring the completeness and quality of evidence coverage for a given evaluation."))
 
   (relation :aratame-verdict-plane/evidenceSupportsVerdict
     (:from :aratame-verdict-plane/EvidenceRecord)
@@ -68,49 +76,61 @@
     (:to :aratame-verdict-plane/GovernorPolicy)
     (:foreign-key :aratame-verdict-plane/entityId))
 
-  (relation :aratame-verdict-plane/coverageGatesVerdict
+  (relation :aratame-verdict-plane/verdictRecordedInLedger
+    (:from :aratame-verdict-plane/VerdictRecord)
+    (:to :aratame-verdict-plane/LedgerEntry)
+    (:foreign-key :aratame-verdict-plane/entityId))
+
+  (relation :aratame-verdict-plane/evidenceClassifiedByTerm
+    (:from :aratame-verdict-plane/EvidenceRecord)
+    (:to :aratame-verdict-plane/TaxonomyTerm)
+    (:foreign-key :aratame-verdict-plane/entityId))
+
+  (relation :aratame-verdict-plane/coverageMeasuresVerdict
     (:from :aratame-verdict-plane/CoverageIndicator)
     (:to :aratame-verdict-plane/VerdictRecord)
     (:foreign-key :aratame-verdict-plane/entityId))
 
-  (relation :aratame-verdict-plane/ledgerRecordsVerdict
-    (:from :aratame-verdict-plane/LedgerEntry)
-    (:to :aratame-verdict-plane/VerdictRecord)
-    (:foreign-key :aratame-verdict-plane/entityId))
+  (cross-relation :aratame-verdict-plane/aratameVerdictPlaneToRepositoryAnchor
+    (:from :aratame-verdict-plane/EvidenceRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :aratame-verdict-plane/repositoryAnchorId))
 
-  (relation :aratame-verdict-plane/taxonomyClassifiesVerdict
-    (:from :aratame-verdict-plane/TaxonomyTerm)
-    (:to :aratame-verdict-plane/VerdictRecord)
-    (:foreign-key :aratame-verdict-plane/entityId))
+  (cross-relation :aratame-verdict-plane/aratameVerdictPlaneToCanonicalParent
+    (:from :aratame-verdict-plane/EvidenceRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :aratame-verdict-plane/canonicalTargetId))
 
   (action :aratame-verdict-plane/issue-verdict
     (:target :aratame-verdict-plane/VerdictRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new VerdictRecord from accumulated EvidenceRecords, enforcing that a scan which could not run never returns a clean verdict."))
+    (:meaning "Issues a governed verdict based on accumulated evidence and taxonomy classification, recording the outcome and confidence."))
 
   (action :aratame-verdict-plane/apply-governor-policy
     (:target :aratame-verdict-plane/GovernorPolicy)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Activates or deactivates a governor policy rule and re-evaluates pending verdicts against the updated policy set."))
+    (:meaning "Applies a governor policy to a verdict, enforcing execution mode and egress constraints."))
 
   (action :aratame-verdict-plane/record-ledger-entry
     (:target :aratame-verdict-plane/LedgerEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Appends an immutable entry to the governance ledger, capturing verdict issuance, policy application, or action execution."))
-
-  (action :aratame-verdict-plane/measure-coverage
-    (:target :aratame-verdict-plane/CoverageIndicator)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Updates a CoverageIndicator with the latest measurement, flagging inadequate coverage that would invalidate a verdict."))
+    (:meaning "Appends an immutable entry to the governance ledger recording a state transition or decision."))
 
   (action :aratame-verdict-plane/register-taxonomy-term
     (:target :aratame-verdict-plane/TaxonomyTerm)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Adds or updates a taxonomy term used to classify verdicts by threat family or behavioral category."))
+    (:meaning "Registers a new term in the aratame taxonomy for evidence classification."))
+
+  (action :aratame-verdict-plane/measure-coverage
+    (:target :aratame-verdict-plane/CoverageIndicator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Measures evidence coverage adequacy for a verdict evaluation and records the coverage ratio."))
 
 )
