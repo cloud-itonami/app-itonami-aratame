@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VerdictRecord } from './VerdictRecord.js';
+import type { EvidenceRecord } from './EvidenceRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,32 @@ import type {
 
 export namespace TaxonomyTerm {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'parentTermId'
-    | 'termCode'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'termCategory'
     | 'termLabel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly verdictRecords: VerdictRecord.ObjectSet;
+    readonly evidenceRecords: $SingleLinkAccessor<EvidenceRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +82,27 @@ export namespace TaxonomyTerm {
     /**
      *   property status: active
      *
-     *   display name: 'ParentTermId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly parentTermId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TermCode'
+     *   display name: 'RegisteredAt'
      */
-    readonly termCode: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TermCategory'
+     */
+    readonly termCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface TaxonomyTerm extends $ObjectTypeDefinition {
     strictProps: TaxonomyTerm.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TaxonomyTerm';
-    description: 'A classification term in the aratame taxonomy used to categorize files and verdicts by threat family or behavior class.';
+    description: 'A registered term in the aratame taxonomy used to classify evidence and verdicts.';
     displayName: 'Taxonomy Term';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface TaxonomyTerm extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      verdictRecords: $ObjectMetadata.Link<VerdictRecord, true>;
+      evidenceRecords: $ObjectMetadata.Link<EvidenceRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +217,27 @@ export interface TaxonomyTerm extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ParentTermId'
+       *   display name: 'OntologyVerificationState'
        */
-      parentTermId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TermCode'
+       *   display name: 'RegisteredAt'
        */
-      termCode: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TermCategory'
+       */
+      termCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

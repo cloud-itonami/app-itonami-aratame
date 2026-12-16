@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueVerdict {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    confidenceScore: {
+      displayName: 'ConfidenceScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,12 +41,6 @@ export namespace issueVerdict {
       nullable: false;
       type: 'string';
     };
-    evidenceCount: {
-      displayName: 'EvidenceCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -43,12 +49,6 @@ export namespace issueVerdict {
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    governorDecision: {
-      displayName: 'GovernorDecision';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -62,13 +62,19 @@ export namespace issueVerdict {
     issuedAt: {
       displayName: 'IssuedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    targetFileHash: {
-      displayName: 'TargetFileHash';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,28 +98,30 @@ export namespace issueVerdict {
   };
 
   /**
-   * Creates a new VerdictRecord from accumulated EvidenceRecords, enforcing that a scan which could not run never returns a clean verdict.
+   * Issues a governed verdict based on accumulated evidence and taxonomy classification, recording the outcome and confidence.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly evidenceCount?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorDecision: ActionParam.PrimitiveType<'string'>;
-
     readonly isFinal?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly targetFileHash: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace issueVerdict {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new VerdictRecord from accumulated EvidenceRecords, enforcing that a scan which could not run never returns a clean verdict.
+     * Issues a governed verdict based on accumulated evidence and taxonomy classification, recording the outcome and confidence.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueVerdict.Params,
@@ -140,22 +148,23 @@ export namespace issueVerdict {
 }
 
 /**
- * Creates a new VerdictRecord from accumulated EvidenceRecords, enforcing that a scan which could not run never returns a clean verdict.
+ * Issues a governed verdict based on accumulated evidence and taxonomy classification, recording the outcome and confidence.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} confidenceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"integer">} [evidenceCount]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} governorDecision
  * @param {ActionParam.PrimitiveType<"boolean">} [isFinal]
- * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
- * @param {ActionParam.PrimitiveType<"string">} targetFileHash
+ * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} verdictOutcome
@@ -163,7 +172,7 @@ export namespace issueVerdict {
 export interface issueVerdict extends ActionDefinition<issueVerdict.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueVerdict';
-    description: 'Creates a new VerdictRecord from accumulated EvidenceRecords, enforcing that a scan which could not run never returns a clean verdict.';
+    description: 'Issues a governed verdict based on accumulated evidence and taxonomy classification, recording the outcome and confidence.';
     displayName: 'Issue Verdict';
     modifiedEntities: {
       VerdictRecord: {

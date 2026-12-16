@@ -17,6 +17,12 @@ export namespace recordLedgerEntry {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,8 +41,8 @@ export namespace recordLedgerEntry {
       nullable: false;
       type: 'string';
     };
-    eventType: {
-      displayName: 'EventType';
+    entryType: {
+      displayName: 'EntryType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,14 +59,26 @@ export namespace recordLedgerEntry {
       nullable: false;
       type: 'string';
     };
-    occurredAt: {
-      displayName: 'OccurredAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    payloadDigest: {
+      displayName: 'PayloadDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    recordedAt: {
+      displayName: 'RecordedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    payloadHash: {
-      displayName: 'PayloadHash';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -80,10 +98,12 @@ export namespace recordLedgerEntry {
   };
 
   /**
-   * Appends an immutable entry to the governance ledger, capturing verdict issuance, policy application, or action execution.
+   * Appends an immutable entry to the governance ledger recording a state transition or decision.
    */
   export interface Params {
     readonly actorId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -91,15 +111,19 @@ export namespace recordLedgerEntry {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly eventType: ActionParam.PrimitiveType<'string'>;
+    readonly entryType: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly occurredAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly payloadHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly payloadDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly recordedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace recordLedgerEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Appends an immutable entry to the governance ledger, capturing verdict issuance, policy application, or action execution.
+     * Appends an immutable entry to the governance ledger recording a state transition or decision.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordLedgerEntry.Params,
@@ -124,28 +148,31 @@ export namespace recordLedgerEntry {
 }
 
 /**
- * Appends an immutable entry to the governance ledger, capturing verdict issuance, policy application, or action execution.
+ * Appends an immutable entry to the governance ledger recording a state transition or decision.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} actorId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} eventType
+ * @param {ActionParam.PrimitiveType<"string">} entryType
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} occurredAt
- * @param {ActionParam.PrimitiveType<"string">} [payloadHash]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [payloadDigest]
+ * @param {ActionParam.PrimitiveType<"timestamp">} recordedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordLedgerEntry extends ActionDefinition<recordLedgerEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordLedgerEntry';
-    description: 'Appends an immutable entry to the governance ledger, capturing verdict issuance, policy application, or action execution.';
+    description: 'Appends an immutable entry to the governance ledger recording a state transition or decision.';
     displayName: 'Record Ledger Entry';
     modifiedEntities: {
       LedgerEntry: {

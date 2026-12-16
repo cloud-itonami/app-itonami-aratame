@@ -3,9 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EvidenceRecord } from './EvidenceRecord.js';
 import type { GovernorPolicy } from './GovernorPolicy.js';
-import type { CoverageIndicator } from './CoverageIndicator.js';
 import type { LedgerEntry } from './LedgerEntry.js';
-import type { TaxonomyTerm } from './TaxonomyTerm.js';
+import type { CoverageIndicator } from './CoverageIndicator.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,16 +20,17 @@ import type {
 
 export namespace VerdictRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'confidenceScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'evidenceCount'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorDecision'
     | 'isFinal'
     | 'issuedAt'
-    | 'targetFileHash'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'verdictOutcome';
@@ -39,11 +39,22 @@ export namespace VerdictRecord {
     readonly coverageIndicators: $SingleLinkAccessor<CoverageIndicator>;
     readonly evidenceRecords: $SingleLinkAccessor<EvidenceRecord>;
     readonly governorPolicies: GovernorPolicy.ObjectSet;
-    readonly ledgerEntries: $SingleLinkAccessor<LedgerEntry>;
-    readonly taxonomyTerms: $SingleLinkAccessor<TaxonomyTerm>;
+    readonly ledgerEntries: LedgerEntry.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfidenceScore'
+     */
+    readonly confidenceScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -65,12 +76,6 @@ export namespace VerdictRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceCount'
-     */
-    readonly evidenceCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,12 +85,6 @@ export namespace VerdictRecord {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GovernorDecision'
-     */
-    readonly governorDecision: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,9 +100,15 @@ export namespace VerdictRecord {
     /**
      *   property status: active
      *
-     *   display name: 'TargetFileHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly targetFileHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -152,7 +157,7 @@ export interface VerdictRecord extends $ObjectTypeDefinition {
     strictProps: VerdictRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VerdictRecord';
-    description: 'The final determination produced by the aratame verdict engine after examining all evidence for a file.';
+    description: 'Governed verdict issued by aratame after evaluating evidence against taxonomy and policy.';
     displayName: 'Verdict Record';
     icon: {
       type: 'blueprint';
@@ -161,22 +166,33 @@ export interface VerdictRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       coverageIndicators: $ObjectMetadata.Link<CoverageIndicator, false>;
       evidenceRecords: $ObjectMetadata.Link<EvidenceRecord, false>;
       governorPolicies: $ObjectMetadata.Link<GovernorPolicy, true>;
-      ledgerEntries: $ObjectMetadata.Link<LedgerEntry, false>;
-      taxonomyTerms: $ObjectMetadata.Link<TaxonomyTerm, false>;
+      ledgerEntries: $ObjectMetadata.Link<LedgerEntry, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfidenceScore'
+       */
+      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,12 +214,6 @@ export interface VerdictRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceCount'
-       */
-      evidenceCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,12 +223,6 @@ export interface VerdictRecord extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GovernorDecision'
-       */
-      governorDecision: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,9 +238,15 @@ export interface VerdictRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetFileHash'
+       *   display name: 'OntologyVerificationState'
        */
-      targetFileHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

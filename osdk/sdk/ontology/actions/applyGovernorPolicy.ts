@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace applyGovernorPolicy {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    domainRef: {
+      displayName: 'DomainRef';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,16 +53,10 @@ export namespace applyGovernorPolicy {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    permittedAction: {
-      displayName: 'PermittedAction';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     policyName: {
@@ -59,14 +65,14 @@ export namespace applyGovernorPolicy {
       nullable: false;
       type: 'string';
     };
-    priority: {
-      displayName: 'Priority';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    triggerOutcome: {
-      displayName: 'TriggerOutcome';
+    statusLabel: {
+      displayName: 'StatusLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +92,14 @@ export namespace applyGovernorPolicy {
   };
 
   /**
-   * Activates or deactivates a governor policy rule and re-evaluates pending verdicts against the updated policy set.
+   * Applies a governor policy to a verdict, enforcing execution mode and egress constraints.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly domainRef: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,15 +109,13 @@ export namespace applyGovernorPolicy {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly permittedAction: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly policyName: ActionParam.PrimitiveType<'string'>;
 
-    readonly priority?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly triggerOutcome: ActionParam.PrimitiveType<'string'>;
+    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace applyGovernorPolicy {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activates or deactivates a governor policy rule and re-evaluates pending verdicts against the updated policy set.
+     * Applies a governor policy to a verdict, enforcing execution mode and egress constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: applyGovernorPolicy.Params,
@@ -132,29 +140,30 @@ export namespace applyGovernorPolicy {
 }
 
 /**
- * Activates or deactivates a governor policy rule and re-evaluates pending verdicts against the updated policy set.
+ * Applies a governor policy to a verdict, enforcing execution mode and egress constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} domainRef
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} permittedAction
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} policyName
- * @param {ActionParam.PrimitiveType<"integer">} [priority]
- * @param {ActionParam.PrimitiveType<"string">} triggerOutcome
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statusLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface applyGovernorPolicy extends ActionDefinition<applyGovernorPolicy.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'applyGovernorPolicy';
-    description: 'Activates or deactivates a governor policy rule and re-evaluates pending verdicts against the updated policy set.';
+    description: 'Applies a governor policy to a verdict, enforcing execution mode and egress constraints.';
     displayName: 'Apply Governor Policy';
     modifiedEntities: {
       GovernorPolicy: {
